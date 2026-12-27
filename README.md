@@ -6,7 +6,7 @@ Analyzing social media data to uncover sentiment trends and patterns using Pytho
 To understand public sentiment and identify patterns in social media data.
 
 ## Technologies Used
-Python, Flask, Machine Learning, Jupyter Notebook, HTML, CSS
+Python, Flask, pandas, scikit-learn (TF-IDF, Logistic Regression), VADER, Jupyter Notebook, HTML, CSS
 
 ## Project Files
 - `app.py`: web application
