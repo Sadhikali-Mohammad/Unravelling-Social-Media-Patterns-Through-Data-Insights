@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Social Pattern AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="welcome-container">
+        <header>
+            <h1>Social Media <span class="highlight">Pattern Insights</span></h1>
+            <p>Paste a post to retrieve platform metrics, user data, and sentiment analysis.</p>
+        </header>
+        
+        <div class="search-section">
+            <form action="/predict" method="POST">
+                <textarea name="message" placeholder="Paste social media text here..." required></textarea>
+                <button type="submit">Analyze Patterns</button>
+            </form>
+        </div>
+
+        <div class="features">
+            <div class="feat"><span>📊</span> Metrics Lookup</div>
+            <div class="feat"><span>🤖</span> AI Sentiment</div>
+            <div class="feat"><span>📱</span> Platform Tracking</div>
+        </div>
+    </div>
+</body>
+</html>

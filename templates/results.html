@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Post Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Post Details</h1>
+        <div class="result-box">
+            <p><strong>Original Text:</strong> {{ message }}</p>
+            <p><small><b>Result Type: {{ res.source }}</b></small></p>
+            <hr>
+            <p><strong>Sentiment:</strong> <span class="sentiment-{{ res.sentiment.lower() }}">{{ res.sentiment }}</span></p>
+            <p><strong>User:</strong> {{ res.user }}</p>
+            <p><strong>Platform:</strong> {{ res.platform }}</p>
+            <p><strong>Likes:</strong> {{ res.likes }}</p>
+            <p><strong>Hashtags:</strong> {{ res.hashtag }}</p>
+        </div>
+        <br>
+        <a href="/">← Search Another</a>
+    </div>
+</body>
+</html>
