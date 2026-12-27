@@ -6,8 +6,10 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, classification_report
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import make_pipeline
+from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 
 app = Flask(__name__)
+analyzer = SentimentIntensityAnalyzer()
 
 # Every label NOT listed in these two groups is treated as Positive
 NEGATIVE = """negative anger fear sadness disgust disappointed bitter shame despair
@@ -44,6 +46,16 @@ def new_model():
         TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True),
         LogisticRegression(max_iter=1000, class_weight="balanced"),
     )
+
+
+def predict_sentiment(text, cleaned):
+    # VADER handles clear cases, the trained model handles the rest
+    score = analyzer.polarity_scores(text)["compound"]
+    if score >= 0.05:
+        return "Positive"
+    if score <= -0.05:
+        return "Negative"
+    return model.predict([cleaned])[0]
 
 
 df = pd.read_csv("dataset.csv")
@@ -97,7 +109,7 @@ def predict():
     else:
         res = {
             "source": "AI Prediction",
-            "sentiment": model.predict([cleaned_input])[0],
+            "sentiment": predict_sentiment(user_input, cleaned_input),
             "platform": "Unknown",
             "likes": "N/A",
             "user": "N/A",
