@@ -1,9 +1,3 @@
-import nltk
-from nltk.sentiment import SentimentIntensityAnalyzer
-
-nltk.download('vader_lexicon')
-analyzer = SentimentIntensityAnalyzer()
-
 from flask import Flask, render_template, request
 import pandas as pd
 import re
